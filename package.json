@@ -1,0 +1,23 @@
+{
+  "name": "auto-mas-plugin-sqlview",
+  "version": "0.1.0",
+  "description": "通过 MASC 存储服务浏览和管理数据库记录",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "client"
+  ],
+  "keywords": [
+    "auto-mas-plugin"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "mas": {
+    "description": {
+      "zh": "通过存储服务增删改查集合记录"
+    }
+  }
+}
