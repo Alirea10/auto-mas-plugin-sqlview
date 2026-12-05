@@ -1,5 +1,9 @@
 {
   "name": "auto-mas-plugin-sqlview",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alirea10/auto-mas-plugin-sqlview.git"
+  },
   "version": "0.1.0",
   "description": "通过 MASC 存储服务浏览和管理数据库记录",
   "type": "module",
