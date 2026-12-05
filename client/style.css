@@ -11,7 +11,10 @@
 .sqlview nav button { background:transparent; border:0; text-align:left; overflow-wrap:anywhere }
 .sqlview form,.sqlview header,.sqlview footer { display:flex; align-items:center; gap:.45rem }
 .sqlview .sv-open { margin-top:.8rem }
-.sqlview input { min-width:0; width:100% }
+.sqlview form { align-items:stretch; min-width:0; max-width:100% }
+.sqlview .sv-search { width:16rem }
+.sqlview form input { flex:1 1 0; min-width:0; width:0 }
+.sqlview form button { flex:none; white-space:nowrap }
 .sqlview .sv-main { min-width:0; display:flex; flex-direction:column }
 .sqlview header,.sqlview footer { padding:.75rem .9rem; flex-wrap:wrap }
 .sqlview header h3 { margin-inline-end:auto }
