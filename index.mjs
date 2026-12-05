@@ -29,8 +29,9 @@ export default {
     ui.scope(ctx, { id: 'sqlview', path: '/sqlview', title: '数据库', icon: 'database', view: 'sqlview', components: [] }, {
       'sqlview.list': admin(async ({ collection, offset = 0 }) => {
         if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('无效的分页位置')
-        const rows = await db.list(collection, { fields: ['id'], orderBy: { id: 'asc' }, offset, limit: pageSize + 1 })
-        return { ids: rows.slice(0, pageSize).map(row => row.id), more: rows.length > pageSize, pageSize }
+        const page = await db.list(collection, { orderBy: { id: 'asc' }, offset, limit: pageSize + 1 })
+        const rows = page.slice(0, pageSize)
+        return { rows, ids: rows.map(row => row.id), more: page.length > pageSize, pageSize }
       }),
       'sqlview.get': admin(async ({ collection, id }) => {
         const row = await db.get(collection, recordId(id))
