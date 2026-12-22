@@ -5,7 +5,7 @@ const pageSize = 40
 
 function admin(handler) {
   return (input, actor, isCurrent) => {
-    if (actor?.role !== 'admin') throw new Error('数据库管理仅对管理员开放')
+    if ((actor?.level ?? 0) < 5) throw new Error('数据库管理仅对超级管理员开放')
     if (typeof input.collection !== 'string' || !/^[a-zA-Z0-9_.:-]{1,128}$/.test(input.collection)) {
       throw new Error('请输入有效的集合名')
     }
@@ -24,8 +24,7 @@ export default {
   apply(ctx) {
     const ui = ctx.get('mas.ui')
     const db = ctx.get('mas.database')
-    const guard = { capability: 'access.manage' }
-    ui.client(ctx, 'sqlview', { root: fileURLToPath(new URL('./client/', import.meta.url)), entry: 'index.mjs', access: guard })
+    ui.client(ctx, 'sqlview', { root: fileURLToPath(new URL('./client/', import.meta.url)), entry: 'index.mjs', access: 5 })
     ui.scope(ctx, { id: 'sqlview', path: '/sqlview', title: '数据库', icon: 'database', view: 'sqlview', components: [] }, {
       'sqlview.list': admin(async ({ collection, offset = 0 }) => {
         if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('无效的分页位置')
@@ -56,6 +55,6 @@ export default {
           return { id }
         })
       }),
-    }, { capability: guard.capability })
+    }, { level: 5 })
   },
 }

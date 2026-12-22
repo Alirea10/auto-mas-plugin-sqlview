@@ -4,7 +4,7 @@
     "type": "git",
     "url": "git+https://github.com/Alirea10/auto-mas-plugin-sqlview.git"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "通过 MASC 存储服务浏览和管理数据库记录",
   "type": "module",
   "main": "./index.mjs",
@@ -22,6 +22,14 @@
   "mas": {
     "description": {
       "zh": "通过存储服务增删改查集合记录"
+    }
+  },
+  "peerDependencies": {
+    "@auto-mas/runtime": "^0.14.0"
+  },
+  "peerDependenciesMeta": {
+    "@auto-mas/runtime": {
+      "optional": true
     }
   }
 }
